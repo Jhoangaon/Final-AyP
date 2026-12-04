@@ -69,12 +69,10 @@ public class ControladorSnake extends JFrame {
 
     private void iniciarModulosExternos() {
         try {
-            // 0. Cerrar instancias previas para evitar conflictos en estado.txt
             new ProcessBuilder("taskkill", "/F", "/IM", "python.exe").start().waitFor();
             new ProcessBuilder("taskkill", "/F", "/IM", "py.exe").start().waitFor();
             new ProcessBuilder("taskkill", "/F", "/IM", "InterfazSnake.exe").start().waitFor();
 
-            // 1. Iniciar motor lógico en Python
             try {
                 procesoPython = new ProcessBuilder("py", "MotorSnake.py")
                         .directory(carpetaProyecto)
@@ -85,7 +83,6 @@ public class ControladorSnake extends JFrame {
                         .start();
             }
 
-            // 2. Compilar InterfazSnake.cpp solo si no existe el .exe
             File exeCpp = new File(carpetaProyecto, "InterfazSnake.exe");
             if (!exeCpp.exists()) {
                 new ProcessBuilder("g++", "InterfazSnake.cpp", "-o", "InterfazSnake.exe", "-lgdi32", "-mwindows", "-static")
@@ -94,7 +91,6 @@ public class ControladorSnake extends JFrame {
                         .waitFor();
             }
 
-            // 3. Abrir ventana gráfica de C++
             procesoCpp = new ProcessBuilder(exeCpp.getAbsolutePath())
                     .directory(carpetaProyecto)
                     .start();

@@ -101,14 +101,14 @@ void dibujarJuego(HDC hdc, RECT cliente) {
     HBITMAP memBitmap = CreateCompatibleBitmap(hdc, cliente.right, cliente.bottom);
     HBITMAP oldBitmap = (HBITMAP)SelectObject(memDC, memBitmap);
 
-    // 1. Fondo verde principal
+
     HBRUSH brochaFondo = CreateSolidBrush(RGB(80, 170, 80));
     FillRect(memDC, &cliente, brochaFondo);
     DeleteObject(brochaFondo);
 
     SetBkMode(memDC, TRANSPARENT);
 
-    // 2. Titulo superior izquierdo
+
     HFONT fuenteTitulo = CreateFontA(30, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
                                      DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
                                      CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_SWISS, "Arial");
@@ -116,7 +116,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
     SetTextColor(memDC, RGB(255, 255, 255));
     TextOutA(memDC, 20, 18, "SNAKE GAME", 10);
 
-    // 3. Panel y texto del marcador superior derecho
+
     HBRUSH brochaPanel = CreateSolidBrush(RGB(20, 80, 30));
     HPEN plumaBlanca = CreatePen(PS_SOLID, 2, RGB(255, 255, 255));
     HBRUSH oldBrush = (HBRUSH)SelectObject(memDC, brochaPanel);
@@ -131,7 +131,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
     std::string txtPuntos = "PUNTOS: " + std::to_string(g_datos.puntuacion);
     TextOutA(memDC, 612, 23, txtPuntos.c_str(), (int)txtPuntos.size());
 
-    // 4. Cuadricula del tablero
+
     HPEN plumaGrid = CreatePen(PS_SOLID, 1, RGB(50, 130, 50));
     SelectObject(memDC, plumaGrid);
 
@@ -147,7 +147,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
     }
     DeleteObject(plumaGrid);
 
-    // 5. Marco exterior oscuro del tablero
+
     HPEN plumaMarco = CreatePen(PS_SOLID, 3, RGB(20, 80, 30));
     HBRUSH brochaVacia = (HBRUSH)GetStockObject(NULL_BRUSH);
     SelectObject(memDC, plumaMarco);
@@ -155,7 +155,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
     Rectangle(memDC, INICIO_X, INICIO_Y, INICIO_X + ANCHO_TABLERO, INICIO_Y + ALTO_TABLERO);
     DeleteObject(plumaMarco);
 
-    // 6. Dibujar Comida y Serpiente
+
     if (g_datos.estado == EstadoJuego::Jugando || g_datos.estado == EstadoJuego::GameOver) {
         // Comida roja redondeada
         HBRUSH brochaComida = CreateSolidBrush(RGB(230, 35, 35));
@@ -170,7 +170,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
         DeleteObject(brochaComida);
         DeleteObject(plumaComida);
 
-        // Segmentos de la serpiente azul
+    
         HBRUSH brochaCabeza = CreateSolidBrush(RGB(0, 70, 230));
         HBRUSH brochaCuerpo = CreateSolidBrush(RGB(35, 110, 245));
         HPEN plumaSerp = CreatePen(PS_SOLID, 1, RGB(15, 45, 150));
@@ -188,7 +188,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
         DeleteObject(plumaSerp);
     }
 
-    // 7. Carteles de Inicio / Game Over
+
     if (g_datos.estado == EstadoJuego::Inicio || g_datos.estado == EstadoJuego::GameOver) {
         SelectObject(memDC, brochaPanel);
         SelectObject(memDC, plumaBlanca);
@@ -218,7 +218,7 @@ void dibujarJuego(HDC hdc, RECT cliente) {
         }
     }
 
-    // Volcar memoria a pantalla sin parpadeo
+   
     BitBlt(hdc, 0, 0, cliente.right, cliente.bottom, memDC, 0, 0, SRCCOPY);
 
     SelectObject(memDC, oldFont);
